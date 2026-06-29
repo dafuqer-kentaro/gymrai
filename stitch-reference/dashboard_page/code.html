@@ -1,0 +1,401 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>GYMRAI | Kinetic Noir Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Hanken+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#2f3131",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "surface-tint": "#abd600",
+                        "background": "#131313",
+                        "surface-container": "#201f1f",
+                        "surface": "#131313",
+                        "surface-bright": "#3a3939",
+                        "primary-fixed": "#c3f400",
+                        "secondary-fixed": "#e5e2e1",
+                        "secondary": "#c8c6c5",
+                        "primary-container": "#c3f400",
+                        "on-tertiary-container": "#636565",
+                        "tertiary-fixed": "#e2e2e2",
+                        "on-primary-container": "#556d00",
+                        "on-secondary-container": "#b7b5b4",
+                        "surface-container-high": "#2a2a2a",
+                        "on-error-container": "#ffdad6",
+                        "on-surface-variant": "#c4c9ac",
+                        "error": "#ffb4ab",
+                        "on-secondary-fixed-variant": "#474746",
+                        "on-error": "#690005",
+                        "on-primary": "#283500",
+                        "tertiary-container": "#e2e2e2",
+                        "primary-fixed-dim": "#abd600",
+                        "tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "outline-variant": "#444933",
+                        "surface-container-lowest": "#0e0e0e",
+                        "error-container": "#93000a",
+                        "on-primary-fixed": "#161e00",
+                        "inverse-primary": "#506600",
+                        "outline": "#8e9379",
+                        "inverse-on-surface": "#313030",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "inverse-surface": "#e5e2e1",
+                        "secondary-container": "#474746",
+                        "on-secondary": "#313030",
+                        "on-background": "#e5e2e1",
+                        "surface-dim": "#131313",
+                        "surface-container-highest": "#353534",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "primary": "#ffffff",
+                        "surface-variant": "#353534",
+                        "on-primary-fixed-variant": "#3c4d00",
+                        "surface-container-low": "#1c1b1b",
+                        "on-surface": "#e5e2e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "lg": "48px",
+                        "gutter": "20px",
+                        "container-max": "1280px",
+                        "sm": "12px",
+                        "md": "24px",
+                        "base": "8px",
+                        "xl": "80px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Hanken Grotesk"],
+                        "display-lg": ["Anton"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "headline-xl": ["Anton"],
+                        "label-sm": ["Hanken Grotesk"],
+                        "headline-lg": ["Anton"],
+                        "label-md": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-lg": ["72px", {"lineHeight": "1.1", "letterSpacing": "0.02em", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-xl": ["48px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            background-color: #000000;
+            color: #e5e2e1;
+            font-family: 'Hanken Grotesk', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(20, 20, 20, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(189, 244, 0, 0.1);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(204, 255, 0, 0.2);
+        }
+
+        .neon-text-glow {
+            text-shadow: 0 0 8px rgba(204, 255, 0, 0.5);
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #131313;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #abd600;
+            border-radius: 10px;
+        }
+
+        .progress-ring-circle {
+            transition: stroke-dashoffset 0.35s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+</head>
+<body class="dark selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Global Side Navigation -->
+<aside class="h-screen w-64 fixed left-0 top-0 flex flex-col py-md px-sm backdrop-blur-xl border-r border-outline-variant/20 bg-background/80 z-50">
+<div class="mb-xl px-sm">
+<h1 class="font-display-lg text-headline-xl text-primary-fixed uppercase tracking-tighter">IRON PULSE</h1>
+<p class="font-label-md text-label-md text-secondary-fixed-dim uppercase tracking-widest mt-xs">Elite Performance</p>
+</div>
+<nav class="flex-1 space-y-2">
+<!-- Active Tab: Dashboard -->
+<a class="flex items-center gap-md p-sm rounded-lg text-primary-fixed font-bold border-r-2 border-primary-fixed bg-surface-bright/5 transition-all duration-300" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md text-label-md uppercase tracking-wide">Dashboard</span>
+</a>
+<a class="flex items-center gap-md p-sm rounded-lg text-secondary-fixed-dim hover:text-primary-fixed hover:bg-surface-bright/10 transition-colors" href="#">
+<span class="material-symbols-outlined">fitness_center</span>
+<span class="font-label-md text-label-md uppercase tracking-wide">Workouts</span>
+</a>
+<a class="flex items-center gap-md p-sm rounded-lg text-secondary-fixed-dim hover:text-primary-fixed hover:bg-surface-bright/10 transition-colors" href="#">
+<span class="material-symbols-outlined">restaurant</span>
+<span class="font-label-md text-label-md uppercase tracking-wide">Nutrition</span>
+</a>
+<a class="flex items-center gap-md p-sm rounded-lg text-secondary-fixed-dim hover:text-primary-fixed hover:bg-surface-bright/10 transition-colors" href="#">
+<span class="material-symbols-outlined">insights</span>
+<span class="font-label-md text-label-md uppercase tracking-wide">Progress</span>
+</a>
+<a class="flex items-center gap-md p-sm rounded-lg text-secondary-fixed-dim hover:text-primary-fixed hover:bg-surface-bright/10 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md uppercase tracking-wide">Settings</span>
+</a>
+</nav>
+<div class="mt-auto px-sm pt-md border-t border-outline-variant/10">
+<button class="w-full bg-primary-fixed text-on-primary-fixed font-headline-lg text-body-md py-sm rounded-lg flex items-center justify-center gap-xs uppercase tracking-tighter hover:brightness-110 active:scale-95 transition-all neon-glow">
+                Start Workout
+                <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 h-16 w-full flex justify-between items-center px-md backdrop-blur-md bg-background/40 z-40">
+<div class="flex items-center w-1/2">
+<div class="relative w-full max-w-md group">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-secondary-fixed-dim group-focus-within:text-primary-fixed transition-colors">search</span>
+<input class="w-full bg-surface-container-lowest border-0 border-b border-outline-variant/30 focus:border-primary-fixed focus:ring-0 text-body-md font-body-md py-2 pl-10 pr-4 transition-all" placeholder="Search routines, meals, or analytics..." type="text">
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="relative p-2 text-secondary-fixed-dim hover:text-primary-fixed transition-colors active:scale-90">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-primary-fixed rounded-full"></span>
+</button>
+<button class="p-2 text-secondary-fixed-dim hover:text-primary-fixed transition-colors active:scale-90">
+<span class="material-symbols-outlined">history</span>
+</button>
+<div class="flex items-center gap-sm ml-sm cursor-pointer group">
+<div class="text-right">
+<p class="font-label-md text-label-md text-on-surface leading-none">ALEX RIVERA</p>
+<p class="font-label-sm text-[10px] text-primary-fixed uppercase tracking-widest">Level 42</p>
+</div>
+<img alt="User profile" class="w-10 h-10 rounded-full border border-primary-fixed/30 group-hover:border-primary-fixed transition-colors object-cover" data-alt="A close-up portrait of a determined athlete with subtle perspiration, set against a dark, cinematic background with cool-toned studio lighting. The aesthetic is high-performance and gritty, reflecting a modern Kinetic Noir style. The lighting emphasizes muscular definition and intense focus, using deep shadows and a muted charcoal and silver color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9oLdOj-MCqT4d1Ce6UW02NgOyvIlxoL-FHVlaoTHZ3P3pfZwIC9Dtc8AdaeP5DKlFntYDUfAJRBV-NbHt2uliDXm15L3DbXHIEnuGKM_jVZ8UmueN9ZH8n-62qBVeyVLS18KpjNRrNAlx32tGS9-xDFaoRvCtS2uOCxv2AFX2vawqvOiEhN6ugXnN2S0T2Q0fGeYw6z1TauVFqwAGUihxAY3kePbw3hTvvXfUPES7bzwOUA05r_GKyLlGGpVoCJM2uyI2ihIxbB_x">
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="p-md space-y-md">
+<!-- Bento Grid Section -->
+<div class="grid grid-cols-12 gap-md h-auto">
+<!-- START TRAINING HERO -->
+<div class="col-span-8 relative overflow-hidden rounded-xl glass-card group cursor-pointer" style="min-height: 380px;">
+<img class="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-40 group-hover:scale-105 transition-transform duration-700" data-alt="A wide-angle shot of a premium, ultra-modern dark gym interior with industrial aesthetics. Neon lime light strips run along the ceiling and floor, creating a futuristic, high-intensity mood. Heavy iron weights and high-tech equipment are visible in the background, all captured in a Cinematic Noir style with high contrast and deep black values." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFzEjM0PYVV5lXyIHxWomq4yI3F4NH3Uz4qdRZEOtoVLbVhqmi5r3Oba1c0Oy4KEhGs_TRAuUwyLuFDWorAwF9u9RlTNzxqyJW2_JGwrwvTshpXKfD1dUv0EMJv4b9H7jFwUViuli3bomh2xXMVb3Ak9qaGyq2pCPGu1QZ75mmU6yd9WYRz17fk1Lopmr838itd5vBXEpXlyTVCfLUUJOyJR-pH95W55Qpewt1axKEg9PSTk4aPAJTMd5RyOO-c5cDVeRrT3_aDUpC">
+<div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+<div class="absolute inset-0 p-lg flex flex-col justify-end">
+<span class="inline-block px-sm py-xs bg-primary-fixed/20 text-primary-fixed font-label-md text-[12px] uppercase tracking-widest rounded-full mb-sm w-fit">Next Session • 14:00</span>
+<h2 class="font-display-lg text-[64px] text-white uppercase leading-none tracking-tighter">HYPERTROPHY<br><span class="text-primary-fixed">CHEST &amp; BACK</span></h2>
+<div class="flex items-center gap-lg mt-md">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-secondary-fixed-dim">timer</span>
+<span class="font-body-md text-body-md text-on-surface">75 Min</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-secondary-fixed-dim">bolt</span>
+<span class="font-body-md text-body-md text-on-surface">850 kCal Est.</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-secondary-fixed-dim">format_list_bulleted</span>
+<span class="font-body-md text-body-md text-on-surface">9 Exercises</span>
+</div>
+</div>
+</div>
+<button class="absolute top-lg right-lg w-16 h-16 rounded-full bg-primary-fixed flex items-center justify-center group-hover:scale-110 transition-transform neon-glow">
+<span class="material-symbols-outlined text-black text-3xl font-bold">play_arrow</span>
+</button>
+</div>
+<!-- AI COACH AEGIS -->
+<div class="col-span-4 glass-card rounded-xl p-md flex flex-col border-primary-fixed/5">
+<div class="flex items-center gap-sm mb-md">
+<div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary-fixed to-on-primary-container flex items-center justify-center animate-pulse">
+<span class="material-symbols-outlined text-black font-bold">psychology</span>
+</div>
+<div>
+<h3 class="font-headline-lg text-body-lg text-primary-fixed uppercase tracking-tight">Coach Aegis</h3>
+<p class="font-label-sm text-[10px] text-secondary-fixed-dim uppercase">AI Training Intelligence</p>
+</div>
+</div>
+<div class="flex-1 bg-surface-container-lowest/50 rounded-lg p-sm mb-md overflow-y-auto">
+<p class="font-body-md text-body-md text-on-surface mb-sm">"Your central nervous system recovery is at 94%. Today is the perfect window for a high-intensity session. Ready to push the boundaries, Alex?"</p>
+<div class="flex gap-xs">
+<span class="px-xs py-[2px] bg-surface-bright/20 rounded border border-outline-variant/20 text-[10px] uppercase text-secondary-fixed-dim">Chest Day</span>
+<span class="px-xs py-[2px] bg-surface-bright/20 rounded border border-outline-variant/20 text-[10px] uppercase text-secondary-fixed-dim">Volume Boost</span>
+</div>
+</div>
+<div class="relative">
+<input class="w-full bg-surface-container-high rounded-full border-0 py-sm pl-md pr-12 text-body-md focus:ring-1 focus:ring-primary-fixed transition-all" placeholder="Ask Aegis..." type="text">
+<button class="absolute right-xs top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-primary-fixed/20 text-primary-fixed flex items-center justify-center hover:bg-primary-fixed hover:text-black transition-all">
+<span class="material-symbols-outlined text-sm">send</span>
+</button>
+</div>
+</div>
+<!-- NUTRITION HUB -->
+<div class="col-span-12 glass-card rounded-xl p-lg grid grid-cols-12 gap-xl relative overflow-hidden">
+<div class="absolute -right-20 -bottom-20 w-80 h-80 bg-primary-fixed/5 rounded-full blur-[80px]"></div>
+<div class="col-span-4 flex flex-col justify-center">
+<h3 class="font-display-lg text-headline-lg text-white uppercase mb-xs">Fuel Efficiency</h3>
+<p class="font-body-md text-body-md text-secondary-fixed-dim max-w-xs mb-md">Optimal nutrient timing based on your 14:00 workout schedule.</p>
+<div class="space-y-sm">
+<div class="flex justify-between items-center py-xs border-b border-outline-variant/10">
+<span class="font-label-md text-secondary-fixed-dim uppercase">Status</span>
+<span class="text-primary-fixed font-bold">Anabolic State</span>
+</div>
+<div class="flex justify-between items-center py-xs border-b border-outline-variant/10">
+<span class="font-label-md text-secondary-fixed-dim uppercase">Water Intake</span>
+<span class="text-white">2.4 / 4.0 L</span>
+</div>
+</div>
+</div>
+<div class="col-span-4 flex items-center justify-center relative">
+<!-- Main Protein Ring -->
+<div class="relative flex items-center justify-center">
+<svg class="w-64 h-64">
+<circle class="text-surface-bright/20" cx="128" cy="128" fill="transparent" r="110" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-primary-fixed progress-ring-circle" cx="128" cy="128" fill="transparent" r="110" stroke="currentColor" stroke-dasharray="691" stroke-dashoffset="172" stroke-linecap="round" stroke-width="12" style="stroke-dashoffset: 172.788;"></circle>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="font-display-lg text-headline-xl text-white leading-none">182</span>
+<span class="font-label-md text-primary-fixed uppercase tracking-widest mt-xs">Protein (g)</span>
+</div>
+</div>
+</div>
+<div class="col-span-4 flex flex-col justify-center gap-md">
+<!-- Macro Sub-rings -->
+<div class="flex items-center gap-md">
+<div class="relative w-16 h-16 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90">
+<circle class="text-surface-bright/20" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-width="4"></circle>
+<circle class="text-white" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-dasharray="175" stroke-dashoffset="40" stroke-linecap="round" stroke-width="4"></circle>
+</svg>
+<span class="absolute font-label-sm text-[10px] text-white">72%</span>
+</div>
+<div>
+<p class="font-label-md text-white uppercase">Calories</p>
+<p class="font-body-md text-secondary-fixed-dim text-sm">2,140 / 2,800</p>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative w-16 h-16 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90">
+<circle class="text-surface-bright/20" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-width="4"></circle>
+<circle class="text-primary-fixed/60" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-dasharray="175" stroke-dashoffset="100" stroke-linecap="round" stroke-width="4"></circle>
+</svg>
+<span class="absolute font-label-sm text-[10px] text-white">45%</span>
+</div>
+<div>
+<p class="font-label-md text-white uppercase">Carbs</p>
+<p class="font-body-md text-secondary-fixed-dim text-sm">115 / 250</p>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="relative w-16 h-16 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90">
+<circle class="text-surface-bright/20" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-width="4"></circle>
+<circle class="text-primary-fixed" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-dasharray="175" stroke-dashoffset="20" stroke-linecap="round" stroke-width="4"></circle>
+</svg>
+<span class="absolute font-label-sm text-[10px] text-white">88%</span>
+</div>
+<div>
+<p class="font-label-md text-white uppercase">Fats</p>
+<p class="font-body-md text-secondary-fixed-dim text-sm">74 / 85</p>
+</div>
+</div>
+</div>
+</div>
+<!-- BOTTOM ROW METRICS -->
+<div class="col-span-3 glass-card rounded-xl p-md group hover:border-primary-fixed/40 transition-colors">
+<div class="flex items-center justify-between mb-sm">
+<span class="material-symbols-outlined text-primary-fixed">water_drop</span>
+<span class="text-xs text-secondary-fixed-dim">+12% vs avg</span>
+</div>
+<p class="font-display-lg text-headline-lg text-white">2.4<span class="text-body-md ml-1 text-secondary-fixed-dim">L</span></p>
+<p class="font-label-md text-secondary-fixed-dim uppercase tracking-wider text-xs">Water Intake</p>
+</div>
+<div class="col-span-3 glass-card rounded-xl p-md group hover:border-primary-fixed/40 transition-colors">
+<div class="flex items-center justify-between mb-sm">
+<span class="material-symbols-outlined text-primary-fixed">bedtime</span>
+<span class="text-xs text-secondary-fixed-dim">Optimal</span>
+</div>
+<p class="font-display-lg text-headline-lg text-white">7.5<span class="text-body-md ml-1 text-secondary-fixed-dim">h</span></p>
+<p class="font-label-md text-secondary-fixed-dim uppercase tracking-wider text-xs">Deep Sleep</p>
+</div>
+<div class="col-span-3 glass-card rounded-xl p-md group hover:border-primary-fixed/40 transition-colors">
+<div class="flex items-center justify-between mb-sm">
+<span class="material-symbols-outlined text-primary-fixed">offline_bolt</span>
+<span class="text-xs text-secondary-fixed-dim">Peak Zone</span>
+</div>
+<p class="font-display-lg text-headline-lg text-white">92<span class="text-body-md ml-1 text-secondary-fixed-dim">%</span></p>
+<p class="font-label-md text-secondary-fixed-dim uppercase tracking-wider text-xs">Power Output</p>
+</div>
+<div class="col-span-3 glass-card rounded-xl p-md group hover:border-primary-fixed/40 transition-colors">
+<div class="flex items-center justify-between mb-sm">
+<span class="material-symbols-outlined text-primary-fixed">favorite</span>
+<span class="text-xs text-secondary-fixed-dim">Resting</span>
+</div>
+<p class="font-display-lg text-headline-lg text-white">58<span class="text-body-md ml-1 text-secondary-fixed-dim">BPM</span></p>
+<p class="font-label-md text-secondary-fixed-dim uppercase tracking-wider text-xs">Heart Rate</p>
+</div>
+</div>
+</div>
+<footer class="mt-auto py-md px-md border-t border-outline-variant/10 text-center">
+<p class="font-label-sm text-[10px] text-secondary-fixed-dim uppercase tracking-widest">Powered by GYMRAI Neural Engine • V2.4.0</p>
+</footer>
+</main>
+<!-- Interactive Layer for micro-interactions -->
+<script>
+        // Simple animation to simulate progress loading
+        document.querySelectorAll('.progress-ring-circle').forEach(ring => {
+            const radius = ring.r.baseVal.value;
+            const circumference = radius * 2 * Math.PI;
+            ring.style.strokeDasharray = `${circumference} ${circumference}`;
+            
+            // Trigger animation
+            setTimeout(() => {
+                const percent = 75; // For protein
+                const offset = circumference - (percent / 100 * circumference);
+                ring.style.strokeDashoffset = offset;
+            }, 500);
+        });
+
+        // Hover effect for performance metric cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+    </script>
+</body></html>

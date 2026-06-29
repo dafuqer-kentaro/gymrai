@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GYMRAI | JOIN THE ELITE</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#2a2a2a",
+                    "on-tertiary-container": "#636565",
+                    "on-surface-variant": "#c4c9ac",
+                    "surface-tint": "#abd600",
+                    "on-error": "#690005",
+                    "outline": "#8e9379",
+                    "primary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#454747",
+                    "tertiary": "#ffffff",
+                    "on-tertiary-fixed": "#1a1c1c",
+                    "inverse-surface": "#e5e2e1",
+                    "primary-container": "#c3f400",
+                    "on-primary": "#283500",
+                    "tertiary-fixed-dim": "#c6c6c7",
+                    "surface-container-low": "#1c1b1b",
+                    "primary-fixed-dim": "#abd600",
+                    "tertiary-container": "#e2e2e2",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "on-secondary-container": "#b7b5b4",
+                    "surface-container-highest": "#353534",
+                    "on-primary-fixed": "#161e00",
+                    "secondary-container": "#474746",
+                    "inverse-on-surface": "#313030",
+                    "on-surface": "#e5e2e1",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "background": "#131313",
+                    "secondary": "#c8c6c5",
+                    "primary-fixed": "#c3f400",
+                    "on-primary-fixed-variant": "#3c4d00",
+                    "surface-dim": "#131313",
+                    "secondary-fixed": "#e5e2e1",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-background": "#e5e2e1",
+                    "inverse-primary": "#506600",
+                    "error": "#ffb4ab",
+                    "surface-variant": "#353534",
+                    "on-secondary": "#313030",
+                    "surface": "#131313",
+                    "on-tertiary": "#2f3131",
+                    "surface-container": "#201f1f",
+                    "on-secondary-fixed-variant": "#474746",
+                    "on-primary-container": "#556d00",
+                    "tertiary-fixed": "#e2e2e2",
+                    "on-error-container": "#ffdad6",
+                    "error-container": "#93000a",
+                    "surface-bright": "#3a3939",
+                    "outline-variant": "#444933"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "24px",
+                    "lg": "48px",
+                    "base": "8px",
+                    "xs": "4px",
+                    "gutter": "20px",
+                    "xl": "80px",
+                    "sm": "12px",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Hanken Grotesk"],
+                    "headline-lg": ["Anton"],
+                    "label-md": ["Hanken Grotesk"],
+                    "headline-xl": ["Anton"],
+                    "label-sm": ["Hanken Grotesk"],
+                    "display-lg": ["Anton"],
+                    "body-md": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["Anton"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-xl": ["48px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "display-lg": ["72px", {"lineHeight": "1.1", "letterSpacing": "0.02em", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #000000;
+            color: #e5e2e1;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background: rgba(14, 14, 14, 0.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(195, 244, 0, 0.25);
+        }
+        .kinetic-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        .input-underline {
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            background: transparent !important;
+            transition: border-color 0.3s ease, border-width 0.1s ease;
+        }
+        .input-underline:focus {
+            outline: none;
+            border-bottom: 2px solid #c3f400;
+            ring: 0;
+        }
+        .primary-cta-hover:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 30px rgba(195, 244, 0, 0.4);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="font-body-md antialiased">
+<!-- Top Navigation Anchor (Manual Implementation based on JSON logic) -->
+<header class="fixed top-0 left-0 w-full h-20 z-50 flex justify-between items-center px-gutter bg-background/80 backdrop-blur-xl border-b border-white/10">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary-fixed cursor-pointer">menu</span>
+<h1 class="font-headline-xl text-headline-xl uppercase tracking-tighter text-primary-fixed">GYMRAI</h1>
+</div>
+<div class="flex items-center gap-md">
+<nav class="hidden md:flex gap-md items-center">
+<a class="font-label-md text-primary-fixed transition-colors duration-300" href="#">HOME</a>
+<a class="font-label-md text-secondary-fixed-dim hover:text-primary-fixed transition-colors duration-300" href="#">EXPLORE</a>
+<a class="font-label-md text-secondary-fixed-dim hover:text-primary-fixed transition-colors duration-300" href="#">PROGRAMS</a>
+</nav>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img class="w-full h-full object-cover" data-alt="A sharp, high-contrast close-up portrait of a professional athlete in a dark, moody gym environment. The lighting is low-key with a subtle neon lime rim light highlighting the silhouette. The overall aesthetic is gritty, sophisticated, and focused, reflecting a Kinetic Noir design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCh3LMOkfaSJaeRNDwfdOza8A0WCTZUQKwiOpl39rMlnHWof8CBLZztNWcsN1Ud5IAW_WPWADqECCM282fVa6-qoYDithRvt9NCj0dOYmRNWo2Cyb71fvCfjwJ1Ixu6MD9Sid36zK7R1n97skT-12UxmmlzN-yU4gNLUNJPVAEcX0iAw3fmwVxWZZHKinfr78ePo33szXfl5CGfNHSyRbjeCNJ_K2ZhuOOLh84g84emAhEPu9YVPVvYtGMsT66um2wRO30fhoiKabci"/>
+</div>
+</div>
+</header>
+<!-- Cinematic Background Container -->
+<div class="kinetic-bg">
+<div class="absolute inset-0 bg-black/60 z-10"></div>
+<div class="w-full h-full bg-cover bg-center" data-alt="A vast, hyper-modern high-performance training facility at night. The space features sleek carbon fiber equipment, industrial concrete walls, and dramatic floor-to-ceiling glass windows. Atmospheric smoke catches the beams of neon lime laser lines that pulse through the darkness. The lighting is cinematic, with high contrast between deep shadows and glowing technical displays." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAvaRlsOUNBtAperrNgcPdojg-hFNdBSW-RkSLhDvEzv1P3gOE-Lh28Vqj_VLUsyTlMJOYHMLNINYeuxShnrDFy3SHwIP-RDtvMvwGCzp5OX1Xyl1JZo3yjDaswzwT9q8EUx9mrBscGDgWn_givhDRO57IkdNu_hUmQgPfmfPBjn3XkAQLNJy9EpO4H1AQJ_r2p3y_L4ZT0dUACjdirX-F5NrSCKBcxnAwJeM_dEMegiWd5kVz47y2O_Z3QxIZmDkNtCcXl0y1xi-D8')"></div>
+</div>
+<main class="min-h-screen pt-20 flex items-center justify-center px-gutter">
+<!-- Center Glassmorphic Registration Card -->
+<div class="glass-panel w-full max-w-[1100px] grid md:grid-cols-2 rounded-xl overflow-hidden shadow-2xl animate-fade-in">
+<!-- Left Side: Visual Narrative -->
+<div class="hidden md:block relative p-lg flex flex-col justify-end bg-gradient-to-t from-black/80 to-transparent">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-60" data-alt="A stylized, low-angle shot of a heavy barbell loaded with plates resting on a gym floor. The scene is drenched in high-contrast Kinetic Noir lighting, with sharp highlights on the metallic edges. Wisps of chalk dust hang in the air, illuminated by a single overhead neon lime light source, creating a sense of raw intensity and professional discipline." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKgZ5qpi8VvQNkQv-sapZxSwbfYf8iY-Wt2jclypin8GVN8umwz56FzesLhFUe0D35rQS2qY844xogbqlwjkLrbiCeOZo8KRAoJdRO1K2CexHwW8smmH-quzJZe2AsEnYEOYhK3J7mYnBpUPEn6cQUSjX5mefqRZPL23XGg2e0o84RVOSnqKN9j5CxyICEgW5h08ngFjfpTGo_lyybV7Azy0GL0JwF7wWVv0w-Y3Pv4XQWzbpbz4e6AuisB62Et6Wl5goUP0JfywgC"/>
+</div>
+<div class="relative z-10 space-y-md">
+<div class="inline-block px-3 py-1 bg-primary-container/10 border border-primary-container text-primary-container rounded-full text-label-sm font-label-sm tracking-widest uppercase">
+                        Protocol v4.0
+                    </div>
+<h2 class="font-display-lg text-display-lg text-primary leading-tight uppercase">PUSH BEYOND<br/><span class="text-primary-fixed">LIMITS</span></h2>
+<p class="font-body-lg text-body-lg text-on-secondary-container max-w-sm">
+                        Synchronize your physiology with our AI-driven neural training network. The elite don't wait for motivation.
+                    </p>
+</div>
+</div>
+<!-- Right Side: Registration Form -->
+<div class="p-lg md:p-xl bg-surface-container-lowest/50 flex flex-col justify-center">
+<div class="mb-lg">
+<h3 class="font-headline-xl text-headline-xl text-primary uppercase tracking-tight mb-2">JOIN THE ELITE</h3>
+<p class="font-body-md text-body-md text-secondary-fixed-dim">Access your performance ecosystem.</p>
+</div>
+<form class="space-y-6">
+<div class="space-y-4">
+<div class="group">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest block mb-1">Full Name</label>
+<input class="w-full input-underline py-2 text-primary font-body-md placeholder:opacity-30" placeholder="ERIK VANCE" type="text"/>
+</div>
+<div class="group">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest block mb-1">Email Address</label>
+<input class="w-full input-underline py-2 text-primary font-body-md placeholder:opacity-30" placeholder="ERIK@GYMRAI.CORE" type="email"/>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="group">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest block mb-1">Password</label>
+<input class="w-full input-underline py-2 text-primary font-body-md" placeholder="••••••••" type="password"/>
+</div>
+<div class="group">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest block mb-1">Confirm Password</label>
+<input class="w-full input-underline py-2 text-primary font-body-md" placeholder="••••••••" type="password"/>
+</div>
+</div>
+</div>
+<button class="w-full h-14 bg-primary-fixed text-on-primary font-headline-lg text-[20px] uppercase flex items-center justify-center gap-4 rounded-lg primary-cta-hover transition-all duration-300 group" type="submit">
+                        SIGN UP NOW
+                        <span class="material-symbols-outlined bg-on-primary/20 p-1 rounded-full group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<div class="relative py-4">
+<div class="absolute inset-0 flex items-center"><div class="w-full border-t border-white/5"></div></div>
+<div class="relative flex justify-center"><span class="bg-transparent px-4 text-label-sm font-label-sm text-on-tertiary-container uppercase">OR CONTINUE WITH</span></div>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<button class="flex items-center justify-center gap-3 py-3 border border-white/10 hover:border-white/30 hover:bg-white/5 transition-all rounded-lg" type="button">
+<img alt="Google Logo" class="w-5 h-5 invert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1uZBFQQ10RMGXdvLY3uwOx2HiOXSykIN-WIevAxHsfHmNNhBEH7tqK38gbe1zKAPQJp-36xGR7j85GQJ9RZ8UExCTaFoF5n16Rtc-6BCix_ol98ysFoagDnZOxwz7oTTtaQQUiA_ngL5l1hXtJk9iahqhEqIW4LfL6IEWoqY5Qf0sXt2brgBqXRnZ6IZxvl_sRDrHCRj5vAemu7KTla0J8gKY0_ZWOqRKH2p5__7qqrH1DmNmJrlTTa8MzkpXBc5bQ_Ku79xgHml7"/>
+<span class="font-label-md text-label-md text-primary">GOOGLE</span>
+</button>
+<button class="flex items-center justify-center gap-3 py-3 border border-white/10 hover:border-white/30 hover:bg-white/5 transition-all rounded-lg" type="button">
+<span class="material-symbols-outlined text-primary" data-weight="fill">apps</span>
+<span class="font-label-md text-label-md text-primary">APPLE</span>
+</button>
+</div>
+</form>
+<p class="mt-lg text-center font-label-sm text-label-sm text-secondary-fixed-dim">
+                    ALREADY A MEMBER? <a class="text-primary-fixed hover:underline transition-all" href="#">SIGN IN</a>
+</p>
+</div>
+</div>
+</main>
+<!-- Footer Credit Section (Subtle) -->
+<footer class="fixed bottom-0 w-full py-4 px-gutter flex justify-between items-center z-10 pointer-events-none">
+<div class="text-[10px] font-label-sm text-on-tertiary-container uppercase tracking-[0.3em]">
+            SYSTEM STABILITY: OPTIMAL // ENCRYPTION: ACTIVE
+        </div>
+<div class="flex gap-4 pointer-events-auto">
+<a class="text-on-tertiary-container hover:text-primary-fixed transition-colors" href="#"><span class="material-symbols-outlined text-[18px]">info</span></a>
+<a class="text-on-tertiary-container hover:text-primary-fixed transition-colors" href="#"><span class="material-symbols-outlined text-[18px]">help</span></a>
+</div>
+</footer>
+<script>
+        // Micro-interaction for input fields
+        document.querySelectorAll('.input-underline').forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.querySelector('label').classList.add('text-primary-fixed');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.querySelector('label').classList.remove('text-primary-fixed');
+            });
+        });
+
+        // Form submission animation (prevent default for demo)
+        document.querySelector('form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin">progress_activity</span> AUTHORIZING...';
+            btn.style.opacity = '0.8';
+            setTimeout(() => {
+                btn.innerHTML = 'SUCCESS <span class="material-symbols-outlined">check_circle</span>';
+                btn.classList.remove('bg-primary-fixed');
+                btn.classList.add('bg-white', 'text-black');
+            }, 1500);
+        });
+    </script>
+</body></html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GYMRAI | Login - Precision Through Data</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-surface-variant": "#c4c9ac",
+                    "secondary": "#c8c6c5",
+                    "surface-container": "#201f1f",
+                    "surface-dim": "#131313",
+                    "primary-container": "#c3f400",
+                    "inverse-primary": "#506600",
+                    "inverse-surface": "#e5e2e1",
+                    "on-primary-fixed-variant": "#3c4d00",
+                    "on-tertiary-container": "#636565",
+                    "surface-container-highest": "#353534",
+                    "on-error": "#690005",
+                    "on-primary-container": "#556d00",
+                    "on-error-container": "#ffdad6",
+                    "on-secondary-fixed-variant": "#474746",
+                    "background": "#131313",
+                    "tertiary": "#ffffff",
+                    "tertiary-container": "#e2e2e2",
+                    "on-tertiary": "#2f3131",
+                    "secondary-fixed": "#e5e2e1",
+                    "on-primary": "#283500",
+                    "tertiary-fixed-dim": "#c6c6c7",
+                    "error": "#ffb4ab",
+                    "surface-container-high": "#2a2a2a",
+                    "tertiary-fixed": "#e2e2e2",
+                    "surface-container-low": "#1c1b1b",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "on-background": "#e5e2e1",
+                    "outline-variant": "#444933",
+                    "on-secondary-container": "#b7b5b4",
+                    "surface-variant": "#353534",
+                    "on-tertiary-fixed-variant": "#454747",
+                    "error-container": "#93000a",
+                    "primary-fixed": "#c3f400",
+                    "surface-bright": "#3a3939",
+                    "on-tertiary-fixed": "#1a1c1c",
+                    "on-primary-fixed": "#161e00",
+                    "outline": "#8e9379",
+                    "primary": "#ffffff",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "primary-fixed-dim": "#abd600",
+                    "surface": "#131313",
+                    "inverse-on-surface": "#313030",
+                    "on-secondary": "#313030",
+                    "on-surface": "#e5e2e1",
+                    "surface-tint": "#abd600",
+                    "secondary-container": "#474746"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "gutter": "20px",
+                    "container-max": "1280px",
+                    "lg": "48px",
+                    "xl": "80px",
+                    "sm": "12px",
+                    "md": "24px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Hanken Grotesk"],
+                    "headline-xl": ["Anton"],
+                    "display-lg": ["Anton"],
+                    "body-lg": ["Hanken Grotesk"],
+                    "headline-lg-mobile": ["Anton"],
+                    "body-md": ["Hanken Grotesk"],
+                    "label-md": ["Hanken Grotesk"],
+                    "headline-lg": ["Anton"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "headline-xl": ["48px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                    "display-lg": ["72px", {"lineHeight": "1.1", "letterSpacing": "0.02em", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(20, 20, 20, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(195, 244, 0, 0.15);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+        }
+        .neon-glow-focus:focus-within {
+            box-shadow: 0 0 15px rgba(195, 244, 0, 0.2);
+        }
+        .auth-bg-overlay {
+            background: linear-gradient(to right, rgba(19, 19, 19, 0.9) 30%, rgba(19, 19, 19, 0.4) 100%);
+        }
+        .kinetic-border {
+            position: relative;
+            overflow: hidden;
+        }
+        .kinetic-border::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #c3f400, transparent);
+            animation: border-slide 3s infinite;
+        }
+        @keyframes border-slide {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed overflow-hidden">
+<!-- Global Nav Shell Suppression: Login screen implies focused journey -->
+<main class="relative min-h-screen w-full flex items-center justify-center md:justify-start">
+<!-- Cinematic Background Section -->
+<div class="absolute inset-0 z-0 overflow-hidden">
+<div class="absolute inset-0 z-10 auth-bg-overlay"></div>
+<div class="w-full h-full bg-cover bg-center" data-alt="A cinematic, high-performance wide shot of a muscular athlete in a dimly lit, ultra-modern underground gym. The scene is drenched in deep noir shadows with sharp, strategic highlights hitting the athlete's contours. Dramatic neon lime LED strips illuminate the architectural lines of the industrial concrete gym. The atmosphere is intense, focused, and data-driven, reflecting a premium athletic sanctuary at night." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCF47m49D77FeTWYjBfpz9RvRrC1Aot2Kmk2ns7OU36Sir7GlIRShv2cfWEHW1nfD_ihtBwoAAunapSgyiBFIDGwI9boX9La1DAWJpg7koYFVXg-nqcG3K3B4-gqKbXfzjI2m1N8LQVuFK2QMuq-kJ1UNYIyBHpDPsRUgaxpVQr7A8bh1af6dQYzbV41eW5pFQj1no0NPn74LGvRZ9ShYTDGfZ1wndLsamWRhu3qYnmtJYxEOsn4BZ7fTwet6p5u9XwmOV67QrMDIjY')"></div>
+</div>
+<!-- Login Container -->
+<div class="relative z-20 w-full max-w-container-max mx-auto px-gutter flex items-center h-full">
+<!-- Glassmorphic Login Panel -->
+<div class="w-full max-w-[480px] glass-panel rounded-xl p-xl md:p-xl flex flex-col gap-lg animate-in fade-in slide-in-from-left-8 duration-700">
+<!-- Brand Anchor -->
+<div class="flex flex-col gap-xs">
+<h1 class="font-display-lg text-display-lg text-primary-fixed uppercase tracking-tighter leading-none">GYMRAI</h1>
+<p class="font-label-md text-label-md text-secondary-fixed-dim uppercase tracking-widest">Precision Through Data</p>
+</div>
+<!-- Form Heading -->
+<div>
+<h2 class="font-headline-lg text-headline-lg text-tertiary mb-xs">WELCOME BACK</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Access your performance ecosystem.</p>
+</div>
+<!-- Login Form -->
+<form class="flex flex-col gap-md" onsubmit="return false;">
+<!-- Email Field -->
+<div class="flex flex-col gap-xs group neon-glow-focus">
+<label class="font-label-sm text-label-sm text-secondary-fixed-dim uppercase tracking-widest ml-1" for="email">Email Address</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant">alternate_email</span>
+<input class="w-full bg-surface-container-lowest border-0 border-b border-white/10 py-md pl-xl pr-md text-tertiary placeholder:text-on-tertiary-container focus:ring-0 focus:border-primary-fixed transition-all duration-300" id="email" placeholder="name@precision.com" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="flex flex-col gap-xs group neon-glow-focus">
+<div class="flex justify-between items-center px-1">
+<label class="font-label-sm text-label-sm text-secondary-fixed-dim uppercase tracking-widest" for="password">Password</label>
+<a class="font-label-sm text-label-sm text-primary-fixed hover:text-tertiary transition-colors uppercase tracking-widest" href="#">Forgot?</a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant">lock</span>
+<input class="w-full bg-surface-container-lowest border-0 border-b border-white/10 py-md pl-xl pr-md text-tertiary placeholder:text-on-tertiary-container focus:ring-0 focus:border-primary-fixed transition-all duration-300" id="password" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<!-- Action Button -->
+<button class="mt-md w-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md py-md rounded-lg uppercase tracking-widest flex items-center justify-center gap-sm group hover:bg-white hover:scale-[1.02] active:scale-95 transition-all duration-300">
+                        LOGIN
+                        <span class="material-symbols-outlined font-variation-settings: 'FILL' 1; group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</form>
+<!-- Divider -->
+<div class="flex items-center gap-md">
+<div class="h-px flex-1 bg-white/5"></div>
+<span class="font-label-sm text-label-sm text-secondary-fixed-dim uppercase tracking-widest">Or Continue With</span>
+<div class="h-px flex-1 bg-white/5"></div>
+</div>
+<!-- Social Logins -->
+<div class="grid grid-cols-2 gap-md">
+<button class="flex items-center justify-center gap-sm py-sm border border-white/10 rounded-lg bg-white/5 hover:bg-white/10 transition-colors">
+<img alt="Google" class="w-4 h-4 grayscale group-hover:grayscale-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTlmcq2-8HcOaEFSozHH2wsl3zDS9Ubf0wYDcgBKbLgg0p5nninTcfSHZqBd1LKX-RSrugBLGKw7MWHXqYTyuErApY52Yx6dxLQ0VKDfW5RSwUz888E3PUmyPrilWU2Xnha3kgq3WgaDnbx5CJTYpGZqU76B1IHWxVaLwh4L5DOrErB5mA7oLS0Z5iY50AOM16HdW8b8PpbGwKg-jBKRY589gbpChUyOtqw6sQPcIgiAoybaD9hp1CGEA0V-kzWRmYKGS1UztivI3L"/>
+<span class="font-label-sm text-label-sm text-tertiary uppercase tracking-wider">Google</span>
+</button>
+<button class="flex items-center justify-center gap-sm py-sm border border-white/10 rounded-lg bg-white/5 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-md" style="font-variation-settings: 'FILL' 1;">apps</span>
+<span class="font-label-sm text-label-sm text-tertiary uppercase tracking-wider">Apple</span>
+</button>
+</div>
+<!-- Footer Link -->
+<div class="text-center pt-md border-t border-white/5">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                        NEW TO GYMRAI? 
+                        <a class="text-primary-fixed hover:text-tertiary font-label-md transition-colors ml-sm uppercase tracking-widest" href="#">Create Account</a>
+</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Decorative Micro-Interactions -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const inputs = document.querySelectorAll('input');
+            inputs.forEach(input => {
+                input.addEventListener('focus', () => {
+                    input.parentElement.parentElement.classList.add('scale-[1.01]');
+                });
+                input.addEventListener('blur', () => {
+                    input.parentElement.parentElement.classList.remove('scale-[1.01]');
+                });
+            });
+        });
+    </script>
+</body></html>
